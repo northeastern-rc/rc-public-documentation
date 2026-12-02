@@ -249,29 +249,120 @@ You can use OOD's File Explorer application to transfer data from different dire
 ::::
 ::::{tab-item} MobaXterm
 
-You can use MobaXterm to transfer data to and from the HPC. Please check out [MobaXterm] to download MobaXterm.
+MobaXterm
+
+You can use MobaXterm to transfer data to and from the HPC. Please check out [MobaXterm](https://mobaxterm.mobatek.net/) to download MobaXterm.
+
+Before you begin, make sure you have copied your SSH keys from the cluster to your local computer. See [Copy your SSH Keys from the cluster](https://rc-docs.northeastern.edu/en/latest/connectingtocluster/mac.html#copy-your-ssh-keys-from-the-cluster) for instructions. You will use your private key (`<username>-<generationdate>`, the file without the `.pub` extension).
 
 1. Open MobaXterm.
-1. Click **Session**, then select **SFTP**.
-1. In the **Remote host** field, type `xfer.discovery.neu.edu`
-1. In the **Username** field, type your Northeastern username.
-1. In the **Port** field, type 22.
-1. In the **Password** box, type your Northeastern password and click **OK**. Click **No** if prompted to save your password.
 
-You will now be connected to the transfer node and can transfer files through MobaXterm. Please refer to [MobaXterm] for further information.
+2. Click **Session**, then select **SFTP**.
 
+3. In the **Remote host** field, type `xfer.discovery.neu.edu`
 
+4. In the **Username** field, type your Northeastern username.
+
+5. In the **Port** field, type 22.
+
+6. Click the **Advanced SFTP settings** tab and check **Use private key**.
+
+7. Click the file icon in the private key field and select your private key from your `.ssh` folder (for example, `s.caplins-20261027T140127Z`). Do not select the `.pub` file.
+
+8. Click **OK**. If MobaXterm asks for a password, leave it blank. Click **No** if prompted to save your password.
+
+Note
+
+If your key was created with a passphrase, MobaXterm will prompt for it when you connect.
+
+You will now be connected to the transfer node and can transfer files through MobaXterm. Please refer to [MobaXterm](https://mobaxterm.mobatek.net/) for further information.
 ::::
 ::::{tab-item} FileZilla
-You can use FileZilla to transfer data to and from the HPC. Please check out [FileZilla] to download.
+FileZilla
+
+You can use FileZilla to transfer data to and from the HPC. Please check out [FileZilla](https://filezilla-project.org/) to download.
+
+Before you begin, make sure you have copied your SSH keys from the cluster to your local computer and set the correct permissions. See [Copy your SSH Keys from the cluster](https://rc-docs.northeastern.edu/en/latest/connectingtocluster/mac.html#copy-your-ssh-keys-from-the-cluster) for instructions. You will use your private key (`<username>-<generationdate>`, the file without the `.pub` extension).
 
 1. Open FileZilla.
-1. In the **Host** field, type `sftp://xfer.discovery.neu.edu`
-1. In the **Username** field, type your Northeastern username.
-1. In the **Password** field, type your Northeastern password.
-1. In the **Port** field, type 22.
 
-You will now be connected to the transfer node and can transfer files through FileZilla. Please refer to [FileZilla] for further information.
+2. Go to **File** > **Site Manager** and click **New Site**. Give it a name, such as `Explorer Transfer`.
+
+3. In the **Protocol** drop-down, select **SFTP - SSH File Transfer Protocol**.
+
+4. In the **Host** field, type `xfer.discovery.neu.edu`
+
+5. In the **Port** field, type 22.
+
+6. In the **Logon Type** drop-down, select **Key file**.
+
+7. In the **User** field, type your Northeastern username.
+
+8. Click **Browse** next to the **Key file** field and select your private key from `~/.ssh` (for example, `s.caplins-20261027T140127Z`). Do not select the `.pub` file.
+
+9. Click **Connect**.
+
+Note
+
+`~/.ssh` is a hidden folder. On a Mac, press Cmd+Shift+G in the file dialog and type `~/.ssh`, or press Cmd+Shift+. to show hidden files. On Windows, type `%USERPROFILE%\.ssh` in the file dialog's address bar.
+
+Note
+
+If FileZilla asks whether to convert your key to its own format, click **Yes**. FileZilla will save the converted copy and leave your original key unchanged. Also note that you do not need a password when using a key file.
+
+You will now be connected to the transfer node and can transfer files through FileZilla. Please refer to [FileZilla](https://filezilla-project.org/) for further information.
+::::
+
+::::{tab-item} PuTTY
+PuTTY
+
+You can use PuTTY and its companion tools (PuTTYgen, PSFTP, and PSCP) to connect to the HPC and transfer data. Please check out [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to download; the Windows installer (.msi) includes all of these tools.
+
+Before you begin, make sure you have copied your SSH keys from the cluster to your local computer. See [Copy your SSH Keys from the cluster](https://rc-docs.northeastern.edu/en/latest/connectingtocluster/mac.html#copy-your-ssh-keys-from-the-cluster) for instructions. You will use your private key (`<username>-<generationdate>`, the file without the `.pub` extension).
+
+**Step 1: Convert your private key to PuTTY format**
+
+PuTTY cannot use OpenSSH-format keys directly, so you must convert yours to a `.ppk` file once.
+
+1. Open **PuTTYgen** from the Start menu.
+
+2. Click **Load**. In the file dialog, change the file type drop-down to **All Files (\*.\*)**, then select your private key.
+
+3. Click **OK** when PuTTYgen confirms the key was imported successfully.
+
+4. Click **Save private key** and save the file somewhere secure, such as `C:\Users\<you>\.ssh\<username>-<generationdate>.ppk`. If asked about saving without a passphrase, choose whichever fits your security needs.
+
+**Step 2: Create a saved session**
+
+1. Open **PuTTY**.
+
+2. In the **Host Name** field, type `<username>@xfer.discovery.neu.edu`
+
+3. In the **Port** field, type 22 and make sure **Connection type** is **SSH**.
+
+4. In the left pane, go to **Connection** > **SSH** > **Auth** > **Credentials**. Under **Private key file for authentication**, click **Browse** and select your `.ppk` file.
+
+5. Go back to **Session** in the left pane, type a name such as `Explorer Transfer` under **Saved Sessions**, and click **Save**.
+
+**Step 3: Transfer files**
+
+Using PSFTP, open a Command Prompt or PowerShell window and run:
+
+    psftp -i C:\path\to\<username>-<generationdate>.ppk <username>@xfer.discovery.neu.edu
+
+You can then use commands such as `put <filename>` to upload and `get <filename>` to download. Use `lcd` and `cd` to change the local and remote directories, and `put -r` or `get -r` for directories.
+
+Alternatively, using PSCP, a single command transfers a file. This example copies a file to your `/scratch` space:
+
+    pscp -i C:\path\to\<username>-<generationdate>.ppk <filename> <username>@xfer.discovery.neu.edu:/scratch/<username>
+
+To copy a directory from the HPC to your current local directory:
+
+    pscp -r -i C:\path\to\<username>-<generationdate>.ppk <username>@xfer.discovery.neu.edu:/scratch/<username>/test-data .
+
+Note
+
+If you want a graphical interface for browsing and dragging files, use FileZilla or MobaXterm instead, as described in the other tabs.
 ::::
 :::::
 
