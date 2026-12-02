@@ -314,6 +314,58 @@ You will now be connected to the transfer node and can transfer files through Fi
 ::::
 :::::
 
+::::{tab-item} PuTTY
+PuTTY
+
+You can use PuTTY and its companion tools (PuTTYgen, PSFTP, and PSCP) to connect to the HPC and transfer data. Please check out [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to download; the Windows installer (.msi) includes all of these tools.
+
+Before you begin, make sure you have copied your SSH keys from the cluster to your local computer. See [Copy your SSH Keys from the cluster](https://rc-docs.northeastern.edu/en/latest/connectingtocluster/mac.html#copy-your-ssh-keys-from-the-cluster) for instructions. You will use your private key (`<username>-<generationdate>`, the file without the `.pub` extension).
+
+**Step 1: Convert your private key to PuTTY format**
+
+PuTTY cannot use OpenSSH-format keys directly, so you must convert yours to a `.ppk` file once.
+
+1. Open **PuTTYgen** from the Start menu.
+
+2. Click **Load**. In the file dialog, change the file type drop-down to **All Files (\*.\*)**, then select your private key.
+
+3. Click **OK** when PuTTYgen confirms the key was imported successfully.
+
+4. Click **Save private key** and save the file somewhere secure, such as `C:\Users\<you>\.ssh\<username>-<generationdate>.ppk`. If asked about saving without a passphrase, choose whichever fits your security needs.
+
+**Step 2: Create a saved session**
+
+1. Open **PuTTY**.
+
+2. In the **Host Name** field, type `<username>@xfer.discovery.neu.edu`
+
+3. In the **Port** field, type 22 and make sure **Connection type** is **SSH**.
+
+4. In the left pane, go to **Connection** > **SSH** > **Auth** > **Credentials**. Under **Private key file for authentication**, click **Browse** and select your `.ppk` file.
+
+5. Go back to **Session** in the left pane, type a name such as `Explorer Transfer` under **Saved Sessions**, and click **Save**.
+
+**Step 3: Transfer files**
+
+Using PSFTP, open a Command Prompt or PowerShell window and run:
+
+    psftp -i C:\path\to\<username>-<generationdate>.ppk <username>@xfer.discovery.neu.edu
+
+You can then use commands such as `put <filename>` to upload and `get <filename>` to download. Use `lcd` and `cd` to change the local and remote directories, and `put -r` or `get -r` for directories.
+
+Alternatively, using PSCP, a single command transfers a file. This example copies a file to your `/scratch` space:
+
+    pscp -i C:\path\to\<username>-<generationdate>.ppk <filename> <username>@xfer.discovery.neu.edu:/scratch/<username>
+
+To copy a directory from the HPC to your current local directory:
+
+    pscp -r -i C:\path\to\<username>-<generationdate>.ppk <username>@xfer.discovery.neu.edu:/scratch/<username>/test-data .
+
+Note
+
+If you want a graphical interface for browsing and dragging files, use FileZilla or MobaXterm instead, as described in the other tabs.
+::::
+
 [FileZilla]: https://filezilla-project.org/
 [MobaXterm]: https://mobaxterm.mobatek.net/
 [macFUSE]: https://osxfuse.github.io/
