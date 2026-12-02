@@ -312,7 +312,6 @@ If FileZilla asks whether to convert your key to its own format, click **Yes**. 
 
 You will now be connected to the transfer node and can transfer files through FileZilla. Please refer to [FileZilla](https://filezilla-project.org/) for further information.
 ::::
-:::::
 
 ::::{tab-item} PuTTY
 PuTTY
@@ -365,6 +364,7 @@ Note
 
 If you want a graphical interface for browsing and dragging files, use FileZilla or MobaXterm instead, as described in the other tabs.
 ::::
+:::::
 
 [FileZilla]: https://filezilla-project.org/
 [MobaXterm]: https://mobaxterm.mobatek.net/
