@@ -249,29 +249,68 @@ You can use OOD's File Explorer application to transfer data from different dire
 ::::
 ::::{tab-item} MobaXterm
 
-You can use MobaXterm to transfer data to and from the HPC. Please check out [MobaXterm] to download MobaXterm.
+MobaXterm
+
+You can use MobaXterm to transfer data to and from the HPC. Please check out [MobaXterm](https://mobaxterm.mobatek.net/) to download MobaXterm.
+
+Before you begin, make sure you have copied your SSH keys from the cluster to your local computer. See [Copy your SSH Keys from the cluster](https://rc-docs.northeastern.edu/en/latest/connectingtocluster/mac.html#copy-your-ssh-keys-from-the-cluster) for instructions. You will use your private key (`<username>-<generationdate>`, the file without the `.pub` extension).
 
 1. Open MobaXterm.
-1. Click **Session**, then select **SFTP**.
-1. In the **Remote host** field, type `xfer.discovery.neu.edu`
-1. In the **Username** field, type your Northeastern username.
-1. In the **Port** field, type 22.
-1. In the **Password** box, type your Northeastern password and click **OK**. Click **No** if prompted to save your password.
 
-You will now be connected to the transfer node and can transfer files through MobaXterm. Please refer to [MobaXterm] for further information.
+2. Click **Session**, then select **SFTP**.
 
+3. In the **Remote host** field, type `xfer.discovery.neu.edu`
 
+4. In the **Username** field, type your Northeastern username.
+
+5. In the **Port** field, type 22.
+
+6. Click the **Advanced SFTP settings** tab and check **Use private key**.
+
+7. Click the file icon in the private key field and select your private key from your `.ssh` folder (for example, `s.caplins-20261027T140127Z`). Do not select the `.pub` file.
+
+8. Click **OK**. If MobaXterm asks for a password, leave it blank. Click **No** if prompted to save your password.
+
+Note
+
+If your key was created with a passphrase, MobaXterm will prompt for it when you connect.
+
+You will now be connected to the transfer node and can transfer files through MobaXterm. Please refer to [MobaXterm](https://mobaxterm.mobatek.net/) for further information.
 ::::
 ::::{tab-item} FileZilla
-You can use FileZilla to transfer data to and from the HPC. Please check out [FileZilla] to download.
+FileZilla
+
+You can use FileZilla to transfer data to and from the HPC. Please check out [FileZilla](https://filezilla-project.org/) to download.
+
+Before you begin, make sure you have copied your SSH keys from the cluster to your local computer and set the correct permissions. See [Copy your SSH Keys from the cluster](https://rc-docs.northeastern.edu/en/latest/connectingtocluster/mac.html#copy-your-ssh-keys-from-the-cluster) for instructions. You will use your private key (`<username>-<generationdate>`, the file without the `.pub` extension).
 
 1. Open FileZilla.
-1. In the **Host** field, type `sftp://xfer.discovery.neu.edu`
-1. In the **Username** field, type your Northeastern username.
-1. In the **Password** field, type your Northeastern password.
-1. In the **Port** field, type 22.
 
-You will now be connected to the transfer node and can transfer files through FileZilla. Please refer to [FileZilla] for further information.
+2. Go to **File** > **Site Manager** and click **New Site**. Give it a name, such as `Explorer Transfer`.
+
+3. In the **Protocol** drop-down, select **SFTP - SSH File Transfer Protocol**.
+
+4. In the **Host** field, type `xfer.discovery.neu.edu`
+
+5. In the **Port** field, type 22.
+
+6. In the **Logon Type** drop-down, select **Key file**.
+
+7. In the **User** field, type your Northeastern username.
+
+8. Click **Browse** next to the **Key file** field and select your private key from `~/.ssh` (for example, `s.caplins-20261027T140127Z`). Do not select the `.pub` file.
+
+9. Click **Connect**.
+
+Note
+
+`~/.ssh` is a hidden folder. On a Mac, press Cmd+Shift+G in the file dialog and type `~/.ssh`, or press Cmd+Shift+. to show hidden files. On Windows, type `%USERPROFILE%\.ssh` in the file dialog's address bar.
+
+Note
+
+If FileZilla asks whether to convert your key to its own format, click **Yes**. FileZilla will save the converted copy and leave your original key unchanged. Also note that you do not need a password when using a key file.
+
+You will now be connected to the transfer node and can transfer files through FileZilla. Please refer to [FileZilla](https://filezilla-project.org/) for further information.
 ::::
 :::::
 
