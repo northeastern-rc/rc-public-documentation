@@ -135,8 +135,8 @@ html_title = "NURC RTD"
 
 announcement_html = """
     <a style=\"text-decoration:none; color:white;\"
-    href="https://rc.northeastern.edu/2025/04/30/mghpcc-annual-shutdown-monday-june-2-thursday-june-5/">
-        Important Announcement: MGHPCC Annual Shutdown, Monday, June 02, 2025 – Thursday, Jun 05, 2025. Learn more >>
+    href="https://rc.northeastern.edu/2026/04/28/mghpcc-annual-shutdown-monday-june-15-friday-june-19/">
+        Important Announcement: MGHPCC Annual Shutdown, Monday, June 15, 2026 – Friday, Jun 19, 2026. Learn more >>
     </a>
     """
 
@@ -162,6 +162,20 @@ html_theme_options = {
     "source_repository": "https://github.com/northeastern-rc/rc-public-documentation",
     "source_branch": "master",
     "source_directory": "docs/source/",
+    "light_css_variables": {
+        "color-sidebar-link-text--top-level": "#C8102E",
+        "color-sidebar-link-text": "#C8102E",
+        "color-toc-item-text": "#C8102E",
+        "color-toc-item-text--hover": "#C8102E",
+        "color-toc-item-text--active": "#C8102E",
+    },
+    "dark_css_variables": {
+        "color-sidebar-link-text--top-level": "#C8102E",
+        "color-sidebar-link-text": "#C8102E",
+        "color-toc-item-text": "#C8102E",
+        "color-toc-item-text--hover": "#C8102E",
+        "color-toc-item-text--active": "#C8102E",
+    },
 }
 
 # custom css file
